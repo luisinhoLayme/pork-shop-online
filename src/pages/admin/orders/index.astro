@@ -1,0 +1,494 @@
+---
+import "../../../styles/global.css";
+---
+
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Pedidos | Pork Shop Admin</title>
+  </head>
+
+  <body class="min-h-screen bg-[#100e0d] text-white antialiased">
+    <div class="min-h-screen lg:flex">
+      <!-- Sidebar -->
+      <aside class="flex w-full flex-col border-b border-white/10 bg-[#181513] lg:fixed lg:inset-y-0 lg:w-64 lg:border-b-0 lg:border-r">
+        <div class="flex h-20 items-center gap-3 border-b border-white/10 px-6">
+          <div class="flex h-11 w-11 items-center justify-center rounded-xl bg-[#a52c25] text-2xl">
+            🐷
+          </div>
+          <div>
+            <p class="font-black tracking-wide">PORK SHOP</p>
+            <p class="text-xs text-stone-500">Administración</p>
+          </div>
+        </div>
+
+        <nav class="flex gap-2 overflow-x-auto p-4 lg:flex-1 lg:flex-col">
+          <a
+            href="/admin"
+            class="flex shrink-0 items-center gap-3 rounded-xl px-4 py-3 text-sm text-stone-400 transition hover:bg-white/5 hover:text-white"
+          >
+            <span>▦</span>
+            Dashboard
+          </a>
+
+          <a
+            href="/admin/products"
+            class="flex shrink-0 items-center gap-3 rounded-xl px-4 py-3 text-sm text-stone-400 transition hover:bg-white/5 hover:text-white"
+          >
+            <span>▣</span>
+            Productos
+          </a>
+
+          <a
+            href="/admin/orders"
+            class="flex shrink-0 items-center gap-3 rounded-xl bg-[#a52c25]/15 px-4 py-3 text-sm font-semibold text-[#e78379]"
+          >
+            <span>▤</span>
+            Pedidos
+          </a>
+          <a
+            href="/admin/settings"
+            class="flex shrink-0 items-center gap-3 rounded-xl px-4 py-3 text-sm font-semibold text-stone-400"
+          >
+            <span>⚙</span>
+            Configuración
+          </a>
+        </nav>
+
+        <div class="hidden border-t border-white/10 p-4 lg:block">
+          <a
+            href="/"
+            class="flex items-center gap-3 rounded-xl px-4 py-3 text-sm text-stone-400 transition hover:bg-white/5 hover:text-white"
+          >
+            <span>↗</span>
+            Ver tienda
+          </a>
+
+          <button
+            id="logout-button"
+            class="mt-2 flex w-full items-center gap-3 rounded-xl px-4 py-3 text-sm text-red-400 transition hover:bg-red-500/10"
+          >
+            <span>↪</span>
+            Cerrar sesión
+          </button>
+        </div>
+      </aside>
+
+      <!-- Main -->
+      <!-- <main class="min-w-0 flex-1 px-5 py-8 sm:px-8 lg:px-10"> -->
+      <main class="min-w-0 flex-1 px-5 py-8 sm:px-8 lg:ml-64 lg:px-10">
+        <header class="mb-8 flex flex-wrap items-center justify-between gap-4">
+          <div>
+            <p class="text-xs font-semibold uppercase tracking-[0.2em] text-[#d76b61]">
+              Administración
+            </p>
+            <h1 class="mt-2 text-3xl font-bold tracking-tight">Pedidos</h1>
+            <p class="mt-2 text-sm text-stone-500">
+              Gestiona los pedidos de tus clientes.
+            </p>
+          </div>
+
+          <button
+            id="refresh-button"
+            class="rounded-xl border border-white/10 px-4 py-3 text-sm font-medium text-stone-300 transition hover:bg-white/5 hover:text-white"
+          >
+            ↻ Actualizar
+          </button>
+        </header>
+
+        <!-- Stats -->
+        <section class="mb-8 grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+          <article class="rounded-2xl border border-white/10 bg-[#181513] p-5">
+            <p class="text-sm text-stone-500">Total pedidos</p>
+            <p id="total-orders" class="mt-3 text-3xl font-bold">
+              —
+            </p>
+          </article>
+
+          <article class="rounded-2xl border border-white/10 bg-[#181513] p-5">
+            <p class="text-sm text-stone-500">Pendientes</p>
+            <p
+              id="pending-orders"
+              class="mt-3 text-3xl font-bold text-amber-400"
+            >
+              —
+            </p>
+          </article>
+
+          <article class="rounded-2xl border border-white/10 bg-[#181513] p-5">
+            <p class="text-sm text-stone-500">Confirmados</p>
+            <p
+              id="confirmed-orders"
+              class="mt-3 text-3xl font-bold text-blue-400"
+            >
+              —
+            </p>
+          </article>
+
+          <article class="rounded-2xl border border-white/10 bg-[#181513] p-5">
+            <p class="text-sm text-stone-500">Completados</p>
+            <p
+              id="completed-orders"
+              class="mt-3 text-3xl font-bold text-emerald-400"
+            >
+              —
+            </p>
+          </article>
+        </section>
+
+        <!-- Orders table -->
+        <section class="overflow-hidden rounded-2xl border border-white/10 bg-[#181513]">
+          <div class="flex flex-col gap-4 border-b border-white/10 p-5 lg:flex-row lg:items-center lg:justify-between">
+            <div>
+              <h2 class="font-semibold">Todos los pedidos</h2>
+              <p class="mt-1 text-xs text-stone-500">
+                Consulta y administra tus ventas.
+              </p>
+            </div>
+
+            <div class="flex flex-col gap-3 sm:flex-row">
+              <input
+                id="search-input"
+                type="search"
+                placeholder="Buscar cliente o teléfono..."
+                class="rounded-xl border border-white/10 bg-[#100e0d] px-4 py-2.5 text-sm outline-none transition placeholder:text-stone-600 focus:border-[#a52c25]"
+              />
+
+              <select
+                id="status-filter"
+                class="rounded-xl border border-white/10 bg-[#100e0d] px-4 py-2.5 text-sm text-stone-300 outline-none focus:border-[#a52c25]"
+              >
+                <option value="all">Todos los estados</option>
+                <option value="pending">Pendientes</option>
+                <option value="confirmed">Confirmados</option>
+                <option value="completed">Completados</option>
+                <option value="cancelled">Cancelados</option>
+              </select>
+            </div>
+          </div>
+
+          <div id="loading" class="p-12 text-center text-sm text-stone-500">
+            Cargando pedidos...
+          </div>
+
+          <div
+            id="error-message"
+            class="hidden p-8 text-center text-sm text-red-400"
+          ></div>
+
+          <div id="empty-message" class="hidden p-12 text-center">
+            <p class="text-lg font-semibold text-stone-300">No hay pedidos</p>
+            <p class="mt-2 text-sm text-stone-500">
+              Cuando recibas pedidos aparecerán aquí.
+            </p>
+          </div>
+
+          <div id="table-container" class="hidden overflow-x-auto">
+            <table class="w-full min-w-[850px] text-left text-sm">
+              <thead class="border-b border-white/10 bg-white/[0.02] text-xs uppercase tracking-wider text-stone-500">
+                <tr>
+                  <th class="px-5 py-4 font-medium">Pedido</th>
+                  <th class="px-5 py-4 font-medium">Cliente</th>
+                  <th class="px-5 py-4 font-medium">Fecha</th>
+                  <th class="px-5 py-4 font-medium">Entrega</th>
+                  <th class="px-5 py-4 font-medium">Total</th>
+                  <th class="px-5 py-4 font-medium">Estado</th>
+                  <th class="px-5 py-4 font-medium">Acción</th>
+                </tr>
+              </thead>
+              <tbody id="orders-table" class="divide-y divide-white/5"></tbody>
+            </table>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <script>
+      import { supabase } from "../../../lib/supabase";
+
+      type Order = {
+        id: number;
+        customer_name: string;
+        phone: string;
+        delivery_method: "delivery" | "pickup";
+        payment_method: "qr" | "cash";
+        total: number;
+        status: "pending" | "confirmed" | "completed" | "cancelled";
+        created_at: string;
+      };
+
+      const totalOrders = document.querySelector("#total-orders")!;
+      const pendingOrders = document.querySelector("#pending-orders")!;
+      const confirmedOrders = document.querySelector("#confirmed-orders")!;
+      const completedOrders = document.querySelector("#completed-orders")!;
+
+      const loading = document.querySelector("#loading")!;
+      const errorMessage = document.querySelector("#error-message")!;
+      const emptyMessage = document.querySelector("#empty-message")!;
+      const tableContainer = document.querySelector("#table-container")!;
+      const tableBody = document.querySelector("#orders-table")!;
+
+      const searchInput =
+        document.querySelector<HTMLInputElement>("#search-input")!;
+      const statusFilter =
+        document.querySelector<HTMLSelectElement>("#status-filter")!;
+
+      let orders: Order[] = [];
+
+      const statusLabels: Record<Order["status"], string> = {
+        pending: "Pendiente",
+        confirmed: "Confirmado",
+        completed: "Completado",
+        cancelled: "Cancelado",
+      };
+
+      const statusClasses: Record<Order["status"], string> = {
+        pending: "bg-amber-500/10 text-amber-400",
+        confirmed: "bg-blue-500/10 text-blue-400",
+        completed: "bg-emerald-500/10 text-emerald-400",
+        cancelled: "bg-red-500/10 text-red-400",
+      };
+
+      function formatDate(date: string) {
+        return new Intl.DateTimeFormat("es-BO", {
+          dateStyle: "medium",
+          timeStyle: "short",
+        }).format(new Date(date));
+      }
+
+      function formatMoney(amount: number) {
+        return new Intl.NumberFormat("es-BO", {
+          minimumFractionDigits: 2,
+          maximumFractionDigits: 2,
+        }).format(amount);
+      }
+
+      function updateStats() {
+        totalOrders.textContent = String(orders.length);
+        pendingOrders.textContent = String(
+          orders.filter((order) => order.status === "pending").length,
+        );
+        confirmedOrders.textContent = String(
+          orders.filter((order) => order.status === "confirmed").length,
+        );
+        completedOrders.textContent = String(
+          orders.filter((order) => order.status === "completed").length,
+        );
+      }
+
+      function renderOrders() {
+        const search = searchInput.value.trim().toLowerCase();
+        const selectedStatus = statusFilter.value;
+
+        const filteredOrders = orders.filter((order) => {
+          const matchesSearch =
+            order.customer_name.toLowerCase().includes(search) ||
+            order.phone.includes(search);
+
+          const matchesStatus =
+            selectedStatus === "all" || order.status === selectedStatus;
+
+          return matchesSearch && matchesStatus;
+        });
+
+        tableBody.innerHTML = "";
+
+        if (filteredOrders.length === 0) {
+          tableContainer.classList.add("hidden");
+          emptyMessage.classList.remove("hidden");
+
+          emptyMessage.querySelector("p")!.textContent =
+            orders.length === 0
+              ? "No hay pedidos"
+              : "No se encontraron resultados";
+
+          return;
+        }
+
+        emptyMessage.classList.add("hidden");
+        tableContainer.classList.remove("hidden");
+
+        for (const order of filteredOrders) {
+          const row = document.createElement("tr");
+          row.className = "transition hover:bg-white/[0.02]";
+
+          const delivery =
+            order.delivery_method === "delivery" ? "Delivery" : "Recojo";
+
+          row.innerHTML = `
+      <td class="px-5 py-4 font-semibold text-stone-200">#${order.id}</td>
+
+      <td class="px-5 py-4">
+        <p class="font-medium text-white">${escapeHTML(order.customer_name)}</p>
+        <p class="mt-1 text-xs text-stone-500">${escapeHTML(order.phone)}</p>
+      </td>
+
+      <td class="px-5 py-4 text-stone-400">${formatDate(order.created_at)}</td>
+
+      <td class="px-5 py-4 text-stone-400">${delivery}</td>
+
+      <td class="px-5 py-4 font-semibold text-white">
+        Bs. ${formatMoney(Number(order.total))}
+      </td>
+
+      <td class="px-5 py-4">
+        <select
+          data-order-id="${order.id}"
+          class="status-select rounded-lg border border-white/10 bg-[#100e0d] px-3 py-2 text-xs font-medium outline-none transition focus:border-[#a52c25] ${statusClasses[order.status]}"
+        >
+          <option value="pending" ${order.status === "pending" ? "selected" : ""}>Pendiente</option>
+          <option value="confirmed" ${order.status === "confirmed" ? "selected" : ""}>Confirmado</option>
+          <option value="completed" ${order.status === "completed" ? "selected" : ""}>Completado</option>
+          <option value="cancelled" ${order.status === "cancelled" ? "selected" : ""}>Cancelado</option>
+        </select>
+      </td>
+
+      <td class="px-5 py-4">
+        <a
+          href="/admin/orders/detail?id=${order.id}"
+          class="inline-flex rounded-lg border border-white/10 px-3 py-2 text-xs font-medium text-stone-300 transition hover:border-[#a52c25] hover:text-white"
+        >
+          Ver detalle →
+        </a>
+      </td>
+    `;
+
+          tableBody.appendChild(row);
+        }
+      }
+
+      async function updateOrderStatus(
+        orderId: number,
+        newStatus: Order["status"],
+        select: HTMLSelectElement,
+      ) {
+        const order = orders.find((item) => item.id === orderId);
+
+        if (!order) return;
+
+        const previousStatus = order.status;
+
+        if (previousStatus === newStatus) return;
+
+        select.disabled = true;
+
+        const { error } = await supabase
+          .from("orders")
+          .update({ status: newStatus })
+          .eq("id", orderId);
+
+        if (error) {
+          select.value = previousStatus;
+          alert("No se pudo actualizar el pedido: " + error.message);
+          select.disabled = false;
+          return;
+        }
+
+        order.status = newStatus;
+
+        select.className = `status-select rounded-lg border border-white/10 bg-[#100e0d] px-3 py-2 text-xs font-medium outline-none transition focus:border-[#a52c25] ${statusClasses[newStatus]}`;
+
+        updateStats();
+
+        select.disabled = false;
+      }
+      function escapeHTML(value: string) {
+        return value.replace(
+          /[&<>"']/g,
+          (char) =>
+            ({
+              "&": "&amp;",
+              "<": "&lt;",
+              ">": "&gt;",
+              '"': "&quot;",
+              "'": "&#039;",
+            })[char]!,
+        );
+      }
+
+      async function loadOrders() {
+        loading.classList.remove("hidden");
+        tableContainer.classList.add("hidden");
+        emptyMessage.classList.add("hidden");
+        errorMessage.classList.add("hidden");
+
+        const { data, error } = await supabase
+          .from("orders")
+          .select(
+            "id, customer_name, phone, delivery_method, payment_method, total, status, created_at",
+          )
+          .order("created_at", { ascending: false });
+
+        loading.classList.add("hidden");
+
+        if (error) {
+          errorMessage.textContent =
+            "No se pudieron cargar los pedidos: " + error.message;
+          errorMessage.classList.remove("hidden");
+          return;
+        }
+
+        orders = (data ?? []) as Order[];
+
+        updateStats();
+        renderOrders();
+      }
+
+      async function initialize() {
+        const {
+          data: { session },
+        } = await supabase.auth.getSession();
+
+        if (!session) {
+          window.location.href = "/admin/login";
+          return;
+        }
+
+        const { data: profile, error } = await supabase
+          .from("profiles")
+          .select("role")
+          .eq("id", session.user.id)
+          .single();
+
+        if (error || profile?.role !== "admin") {
+          await supabase.auth.signOut();
+          window.location.href = "/admin/login";
+          return;
+        }
+
+        await loadOrders();
+      }
+
+      searchInput.addEventListener("input", renderOrders);
+      statusFilter.addEventListener("change", renderOrders);
+      document
+        .querySelector("#refresh-button")!
+        .addEventListener("click", loadOrders);
+
+      document
+        .querySelector("#logout-button")!
+        .addEventListener("click", async () => {
+          await supabase.auth.signOut();
+          window.location.href = "/admin/login";
+        });
+
+      tableBody.addEventListener("change", async (event) => {
+        const target = event.target;
+
+        if (!(target instanceof HTMLSelectElement)) return;
+        if (!target.classList.contains("status-select")) return;
+
+        const orderId = Number(target.dataset.orderId);
+        const newStatus = target.value as Order["status"];
+
+        await updateOrderStatus(orderId, newStatus, target);
+
+        // Actualiza el listado para aplicar los filtros actuales.
+        renderOrders();
+      });
+
+      initialize();
+    </script>
+  </body>
+</html>

@@ -1,0 +1,810 @@
+---
+import "../styles/global.css";
+
+const qrImage = "/qr-negocio.jpg";
+---
+
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="robots" content="noindex, nofollow" />
+
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+
+    <title>Finalizar compra | Pork Shop</title>
+    <script is:inline>
+      (function () {
+        try {
+          var t = localStorage.getItem("porkshop-theme");
+          var d = t ? t === "dark" : matchMedia("(prefers-color-scheme: dark)").matches;
+          document.documentElement.classList.toggle("dark", d);
+        } catch (e) {}
+      })();
+    </script>
+  </head>
+
+  <body class="min-h-screen bg-cream text-ink antialiased selection:bg-brand/15 selection:text-brand">
+    <!-- HEADER -->
+    <header class="sticky top-0 z-50 border-b border-line bg-card/80 backdrop-blur-xl">
+      <div class="mx-auto flex h-18 max-w-6xl items-center justify-between px-5">
+        <a
+          href="/"
+          class="flex items-center gap-2 text-xl font-extrabold tracking-tight"
+        >
+          <img
+            src="/favicon.svg"
+            alt="Logo Pork Shop"
+            class="size-9 rounded-lg"
+          />
+          PORK<span class="-ml-2 text-brand">SHOP</span>
+        </a>
+
+        <div class="flex items-center gap-4">
+          <a
+            href="/"
+            class="flex items-center gap-2 text-sm font-semibold text-muted transition hover:text-brand"
+          >
+            <span>←</span>
+            Seguir comprando
+          </a>
+
+          <!-- Tema claro / oscuro -->
+          <button
+            id="theme-toggle"
+            type="button"
+            aria-label="Cambiar tema"
+            aria-pressed="false"
+            class="flex size-10 items-center justify-center rounded-full border border-line bg-card text-ink shadow-sm transition duration-300 hover:border-brand/40 hover:text-brand active:scale-90"
+          >
+            <svg class="size-5 dark:hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z" /></svg>
+            <svg class="hidden size-5 dark:block" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4" /><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" /></svg>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main class="mx-auto max-w-6xl px-5 py-10 lg:py-16">
+      <!-- TITLE -->
+      <div class="mb-10">
+        <p class="mb-2 text-xs font-bold tracking-[0.2em] text-brand">
+          PORK SHOP / CHECKOUT
+        </p>
+
+        <h1 class="font-serif text-3xl font-bold tracking-tight text-head sm:text-4xl">
+          Finalizar compra
+        </h1>
+
+        <p class="mt-2 text-sm text-muted">
+          Completa tus datos para preparar tu compra.
+        </p>
+      </div>
+
+      <form
+        id="checkout-form"
+        class="grid items-start gap-8 lg:grid-cols-[1fr_380px]"
+      >
+        <!-- LEFT: FORM -->
+        <div class="space-y-7">
+          <!-- PERSONAL INFORMATION -->
+          <section class="rounded-2xl border border-line bg-card p-6 shadow-soft sm:p-8">
+            <div class="mb-6 flex items-center gap-3">
+              <span class="grid size-10 place-items-center rounded-xl bg-brand/10 text-brand">
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  width="20"
+                  height="20"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                  viewBox="0 0 24 24"
+                >
+                  <circle cx="12" cy="8" r="4" />
+                  <path d="M5 21a7 7 0 0 1 14 0" />
+                </svg>
+              </span>
+
+              <div>
+                <h2 class="font-bold text-head">Información personal</h2>
+                <p class="text-xs text-muted">Datos de contacto</p>
+              </div>
+            </div>
+
+            <div class="grid gap-5 sm:grid-cols-2">
+              <div class="sm:col-span-2">
+                <label
+                  for="customer-name"
+                  class="mb-2 block text-sm font-semibold"
+                >
+                  Nombre completo
+                </label>
+
+                <input
+                  id="customer-name"
+                  name="name"
+                  required
+                  autocomplete="name"
+                  placeholder="Ej. Juan Pérez"
+                  class="w-full rounded-xl border border-line bg-cream-soft px-4 py-3 text-sm outline-none transition placeholder:text-subtle focus:border-brand focus:bg-card focus:ring-2 focus:ring-brand/15"
+                />
+              </div>
+
+              <div class="sm:col-span-2">
+                <label
+                  for="customer-phone"
+                  class="mb-2 block text-sm font-semibold"
+                >
+                  Número de teléfono
+                </label>
+
+                <input
+                  id="customer-phone"
+                  name="phone"
+                  type="tel"
+                  inputmode="numeric"
+                  pattern="[0-9]{8}"
+                  maxlength="8"
+                  required
+                  autocomplete="tel"
+                  placeholder="Ej. 70000000"
+                  class="w-full rounded-xl border border-line bg-cream-soft px-4 py-3 text-sm outline-none transition placeholder:text-subtle focus:border-brand focus:bg-card focus:ring-2 focus:ring-brand/15"
+                />
+              </div>
+            </div>
+          </section>
+
+          <!-- DELIVERY -->
+          <section class="rounded-2xl border border-line bg-card p-6 shadow-soft sm:p-8">
+            <div class="mb-6 flex items-center gap-3">
+              <span class="grid size-10 place-items-center rounded-xl bg-brand/10 text-brand">
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  width="20"
+                  height="20"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                  viewBox="0 0 24 24"
+                >
+                  <path d="M3 7h11v12H3zM14 11h4l3 4v4h-7z" />
+                  <circle cx="7.5" cy="19" r="1.5" />
+                  <circle cx="17.5" cy="19" r="1.5" />
+                </svg>
+              </span>
+
+              <div>
+                <h2 class="font-bold text-head">Método de entrega</h2>
+                <p class="text-xs text-muted">
+                  ¿Cómo quieres recibir tu compra?
+                </p>
+              </div>
+            </div>
+
+            <div class="grid gap-3 sm:grid-cols-2">
+              <label class="delivery-card cursor-pointer rounded-xl border-2 border-brand bg-brand/5 p-4 transition">
+                <input
+                  type="radio"
+                  name="delivery"
+                  value="delivery"
+                  checked
+                  class="sr-only"
+                />
+
+                <div class="mb-3 flex items-center justify-between">
+                  <span class="text-2xl">🚚</span>
+                  <span class="delivery-check text-brand">●</span>
+                </div>
+
+                <strong class="block text-sm text-head">Delivery</strong>
+                <span class="mt-1 block text-xs text-muted">
+                  Recibe tu compra en casa.
+                </span>
+
+                <span class="mt-3 block text-xs font-bold text-brand">
+                  Costo según zona
+                </span>
+              </label>
+
+              <label class="delivery-card cursor-pointer rounded-xl border-2 border-line p-4 transition">
+                <input
+                  type="radio"
+                  name="delivery"
+                  value="pickup"
+                  class="sr-only"
+                />
+
+                <div class="mb-3 flex items-center justify-between">
+                  <span class="text-2xl">📍</span>
+                  <span class="delivery-check text-transparent">●</span>
+                </div>
+
+                <strong class="block text-sm text-head">Recoger en tienda</strong>
+                <span class="mt-1 block text-xs text-muted">
+                  Retira personalmente tu compra.
+                </span>
+
+                <span class="mt-3 block text-xs font-bold text-green-700 dark:text-green-400">
+                  Sin costo adicional
+                </span>
+              </label>
+            </div>
+
+            <!-- DELIVERY ADDRESS -->
+            <div id="delivery-fields" class="mt-6 space-y-4">
+              <div>
+                <label
+                  for="customer-address"
+                  class="mb-2 block text-sm font-semibold"
+                >
+                  Dirección de entrega
+                </label>
+
+                <textarea
+                  id="customer-address"
+                  rows="3"
+                  required
+                  placeholder="Zona, calle, número de casa y referencias..."
+                  class="w-full resize-none rounded-xl border border-line bg-cream-soft px-4 py-3 text-sm outline-none transition placeholder:text-subtle focus:border-brand focus:bg-card focus:ring-2 focus:ring-brand/15"
+                ></textarea>
+              </div>
+
+              <div class="rounded-xl bg-amber-50 p-4 text-sm text-amber-800 dark:bg-amber-500/10 dark:text-amber-300">
+                <strong>Importante:</strong>
+                El costo del delivery dependerá de tu zona. Te confirmaremos el
+                precio por WhatsApp.
+              </div>
+            </div>
+
+            <!-- PICKUP ADDRESS -->
+            <div
+              id="pickup-info"
+              hidden
+              class="mt-6 rounded-xl bg-cream-soft p-5"
+            >
+              <div class="flex items-start gap-3">
+                <span class="text-xl">📍</span>
+                <div>
+                  <strong class="text-sm text-head">Punto de recogida</strong>
+                  <p class="mt-1 text-sm text-muted">Plaza San Juanillo</p>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- PAYMENT -->
+          <section class="rounded-2xl border border-line bg-card p-6 shadow-soft sm:p-8">
+            <div class="mb-6 flex items-center gap-3">
+              <span class="grid size-10 place-items-center rounded-xl bg-brand/10 text-brand">
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  width="20"
+                  height="20"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                  viewBox="0 0 24 24"
+                >
+                  <rect x="3" y="5" width="18" height="14" rx="2" />
+                  <path d="M3 10h18" />
+                </svg>
+              </span>
+
+              <div>
+                <h2 class="font-bold text-head">Método de pago</h2>
+                <p class="text-xs text-muted">
+                  Selecciona cómo deseas pagar.
+                </p>
+              </div>
+            </div>
+
+            <div class="space-y-3">
+              <label class="payment-card flex cursor-pointer items-center gap-3 rounded-xl border-2 border-brand bg-brand/5 p-4">
+                <input
+                  type="radio"
+                  name="payment"
+                  value="qr"
+                  checked
+                  class="accent-brand"
+                />
+                <span class="text-xl">📱</span>
+                <span class="flex-1">
+                  <strong class="block text-sm text-head">Pago mediante QR</strong>
+                  <small class="text-xs text-muted">
+                    Transfiere desde tu banco.
+                  </small>
+                </span>
+              </label>
+
+              <label class="payment-card flex cursor-pointer items-center gap-3 rounded-xl border-2 border-line p-4">
+                <input
+                  type="radio"
+                  name="payment"
+                  value="cash"
+                  class="accent-brand"
+                />
+                <span class="text-xl">💵</span>
+                <span class="flex-1">
+                  <strong class="block text-sm text-head">Efectivo</strong>
+                  <small class="text-xs text-muted">
+                    Paga al recibir o recoger.
+                  </small>
+                </span>
+              </label>
+            </div>
+
+            <div
+              id="qr-info"
+              class="mt-5 rounded-xl bg-cream-soft p-5 text-center"
+            >
+              <h3 class="mb-3 text-sm font-bold text-head">Escanea nuestro código QR</h3>
+
+              <!-- El QR siempre va sobre blanco para que se pueda escanear en modo oscuro -->
+              <img
+                src={qrImage}
+                alt="Código QR de Pork Shop"
+                class="mx-auto aspect-square w-48 rounded-lg bg-white object-contain p-2"
+              />
+
+              <a
+                href={qrImage}
+                download="pork-shop-qr.jpg"
+                class="mt-4 inline-flex items-center justify-center gap-2 rounded-xl border border-line bg-card px-4 py-2.5 text-sm font-semibold text-body transition hover:border-brand hover:text-brand"
+              >
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  width="18"
+                  height="18"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                  <path d="m7 10 5 5 5-5" />
+                  <path d="M12 15V3" />
+                </svg>
+                Descargar código QR
+              </a>
+              <p class="mx-auto mt-3 max-w-xs text-xs leading-relaxed text-muted">
+                Realiza el pago y luego envía una captura del comprobante por
+                WhatsApp.
+              </p>
+            </div>
+          </section>
+        </div>
+
+        <!-- RIGHT: ORDER SUMMARY -->
+        <aside class="lg:sticky lg:top-24">
+          <section class="rounded-2xl border border-line bg-card p-6 shadow-soft">
+            <h2 class="mb-6 text-lg font-bold text-head">Resumen de compra</h2>
+
+            <div id="checkout-items" class="space-y-4">
+              <p class="text-sm text-subtle">Cargando productos...</p>
+            </div>
+
+            <div class="my-6 border-t border-hair"></div>
+
+            <div class="space-y-3 text-sm">
+              <div class="flex justify-between">
+                <span class="text-muted">Productos</span>
+                <strong id="checkout-subtotal">Bs 0.00</strong>
+              </div>
+
+              <div class="flex justify-between">
+                <span class="text-muted">Delivery</span>
+                <strong id="checkout-delivery" class="text-xs text-amber-700 dark:text-amber-400">
+                  Por confirmar
+                </strong>
+              </div>
+            </div>
+
+            <div class="my-5 border-t border-hair"></div>
+
+            <div class="flex items-center justify-between">
+              <span class="font-bold text-head">Total productos</span>
+              <strong
+                id="checkout-total"
+                class="text-2xl font-extrabold text-brand tabular-nums"
+              >
+                Bs 0.00
+              </strong>
+            </div>
+
+            <p class="mt-2 text-xs leading-relaxed text-subtle">
+              El delivery se cotizará según tu zona y se confirmará por
+              WhatsApp.
+            </p>
+
+            <button
+              type="submit"
+              id="confirm-purchase"
+              class="mt-6 w-full rounded-xl bg-brand px-5 py-4 text-sm font-bold text-white transition hover:bg-brand-deep active:scale-[.98] disabled:cursor-not-allowed"
+            >
+              Confirmar compra →
+            </button>
+
+            <div class="mt-5 flex items-center justify-center gap-2 text-xs text-subtle">
+              <span>🔒</span>
+              <span>Compra sujeta a confirmación del negocio.</span>
+            </div>
+          </section>
+
+          <a
+            href="/"
+            class="mt-4 block text-center text-sm font-semibold text-muted hover:text-brand"
+          >
+            ← Volver a la tienda
+          </a>
+        </aside>
+      </form>
+    </main>
+
+    <footer class="border-t border-line bg-card px-5 py-8 text-center">
+      <p class="font-extrabold tracking-tight text-head">PORK SHOP</p>
+      <p class="mt-2 text-xs text-subtle">Carne fresca y de calidad.</p>
+    </footer>
+
+    <script>
+      import { supabase } from "../lib/supabase";
+      const money = (value) => `Bs ${value.toFixed(2)}`;
+
+      // Tema claro / oscuro
+      const themeToggle = document.querySelector("#theme-toggle");
+      themeToggle.setAttribute(
+        "aria-pressed",
+        String(document.documentElement.classList.contains("dark")),
+      );
+      themeToggle.addEventListener("click", () => {
+        const dark = document.documentElement.classList.toggle("dark");
+        try {
+          localStorage.setItem("porkshop-theme", dark ? "dark" : "light");
+        } catch {}
+        themeToggle.setAttribute("aria-pressed", String(dark));
+      });
+
+      let cart = [];
+
+      try {
+        cart = JSON.parse(localStorage.getItem("porkshop-cart") || "[]");
+        if (!Array.isArray(cart)) cart = [];
+      } catch {
+        cart = [];
+      }
+
+      const itemsContainer = document.querySelector("#checkout-items");
+      const subtotalElement = document.querySelector("#checkout-subtotal");
+      const totalElement = document.querySelector("#checkout-total");
+      const deliveryElement = document.querySelector("#checkout-delivery");
+
+      const form = document.querySelector("#checkout-form");
+      const deliveryFields = document.querySelector("#delivery-fields");
+      const pickupInfo = document.querySelector("#pickup-info");
+      const addressInput = document.querySelector("#customer-address");
+      const qrInfo = document.querySelector("#qr-info");
+
+      let subtotal = 0;
+      let cartIsValid = true;
+
+      async function loadCheckoutProducts() {
+        const button = document.querySelector("#confirm-purchase");
+
+        if (!cart.length) {
+          renderItems();
+          return;
+        }
+
+        button.disabled = true;
+        button.textContent = "Verificando productos...";
+
+        try {
+          const ids = cart.map((item) => Number(item.id));
+
+          const { data, error } = await supabase
+            .from("products")
+            .select("id, name, price, image_url, weight, available")
+            .in("id", ids);
+
+          if (error) throw error;
+
+          const productsMap = new Map(
+            data.map((product) => [Number(product.id), product]),
+          );
+
+          cart = cart.map((item) => {
+            const product = productsMap.get(Number(item.id));
+
+            if (!product) {
+              return { ...item, available: false };
+            }
+
+            return {
+              ...item,
+              name: product.name,
+              price: Number(product.price),
+              image: product.image_url,
+              weight: product.weight,
+              available: product.available,
+            };
+          });
+
+          cartIsValid = cart.every((item) => item.available);
+
+          subtotal = cart.reduce(
+            (sum, item) => sum + item.price * item.quantity,
+            0,
+          );
+
+          renderItems();
+
+          if (cartIsValid) {
+            button.disabled = false;
+            button.textContent = "Confirmar compra →";
+          }
+        } catch (error) {
+          console.error("Error al consultar productos:", error);
+
+          itemsContainer.innerHTML = `
+      <p class="rounded-xl bg-red-50 p-4 text-sm text-red-700 dark:bg-red-500/10 dark:text-red-300">
+        No pudimos verificar los productos.
+        Recarga la página para intentarlo nuevamente.
+      </p>
+    `;
+
+          cartIsValid = false;
+          button.disabled = true;
+        }
+      }
+
+      function renderItems() {
+        if (!cart.length) {
+          itemsContainer.innerHTML = cart
+            .map(
+              (item) => `
+  <div class="flex items-center gap-3">
+    <img
+      src="${item.image}"
+      alt="${item.name}"
+      class="size-16 rounded-xl bg-cream-soft object-cover"
+    />
+
+    <div class="min-w-0 flex-1">
+      <strong class="block truncate text-sm">${item.name}</strong>
+
+      <span class="text-xs text-subtle">
+${item.quantity} × ${item.weight || "1 kg"} · ${money(item.price)} c/u
+      </span>
+
+      ${
+        !item.available
+          ? `
+        <span class="block text-xs font-semibold text-red-600 dark:text-red-400">
+          Producto agotado o no disponible
+        </span>
+      `
+          : ""
+      }
+    </div>
+
+    <strong class="text-sm">
+      ${money(item.price * item.quantity)}
+    </strong>
+  </div>
+`,
+            )
+            .join("");
+
+          subtotalElement.textContent = money(subtotal);
+          totalElement.textContent = money(subtotal);
+
+          if (!cartIsValid) {
+            itemsContainer.insertAdjacentHTML(
+              "beforeend",
+              `
+    <p class="rounded-xl bg-red-50 p-3 text-xs text-red-700 dark:bg-red-500/10 dark:text-red-300">
+      Algunos productos ya no están disponibles.
+      Vuelve a la tienda para actualizar tu carrito.
+    </p>
+  `,
+            );
+          }
+
+          document.querySelector("#confirm-purchase").disabled = true;
+          document
+            .querySelector("#confirm-purchase")
+            .classList.add("opacity-50");
+          return;
+        }
+
+        itemsContainer.innerHTML = cart
+          .map(
+            (item) => `
+        <div class="flex items-center gap-3">
+          <img
+            src="${item.image}"
+            alt="${item.name}"
+            class="size-16 rounded-xl bg-cream-soft object-cover"
+          />
+
+          <div class="min-w-0 flex-1">
+            <strong class="block truncate text-sm">${item.name}</strong>
+            <span class="text-xs text-subtle">
+${item.quantity} × ${item.weight || "1 kg"} · ${money(item.price)} c/u
+            </span>
+          </div>
+
+          <strong class="text-sm">
+            ${money(item.price * item.quantity)}
+          </strong>
+        </div>
+      `,
+          )
+          .join("");
+
+        subtotalElement.textContent = money(subtotal);
+        totalElement.textContent = money(subtotal);
+      }
+
+      // Delivery / Pickup
+      document.querySelectorAll('input[name="delivery"]').forEach((input) => {
+        input.addEventListener("change", () => {
+          const isDelivery = input.value === "delivery" && input.checked;
+
+          deliveryFields.hidden = !isDelivery;
+          pickupInfo.hidden = isDelivery;
+
+          addressInput.required = isDelivery;
+
+          deliveryElement.textContent = isDelivery ? "Por confirmar" : "Gratis";
+
+          document.querySelectorAll(".delivery-card").forEach((card) => {
+            const selected = card.querySelector("input").checked;
+
+            card.classList.toggle("border-brand", selected);
+            card.classList.toggle("bg-brand/5", selected);
+            card.classList.toggle("border-line", !selected);
+          });
+        });
+      });
+
+      // Payment
+      document.querySelectorAll('input[name="payment"]').forEach((input) => {
+        input.addEventListener("change", () => {
+          qrInfo.hidden = input.value !== "qr" || !input.checked;
+
+          document.querySelectorAll(".payment-card").forEach((card) => {
+            const selected = card.querySelector("input").checked;
+
+            card.classList.toggle("border-brand", selected);
+            card.classList.toggle("bg-brand/5", selected);
+            card.classList.toggle("border-line", !selected);
+          });
+        });
+      });
+
+      // Registrar pedido y continuar por WhatsApp
+      form.addEventListener("submit", async (event) => {
+        if (!cart.length || !cartIsValid) return;
+        event.preventDefault();
+
+        if (!cart.length) return;
+
+        const button = document.querySelector("#confirm-purchase");
+
+        const name = document.querySelector("#customer-name").value.trim();
+        const phone = document.querySelector("#customer-phone").value.trim();
+
+        const delivery = form.querySelector(
+          'input[name="delivery"]:checked',
+        ).value;
+
+        const payment = form.querySelector(
+          'input[name="payment"]:checked',
+        ).value;
+
+        const address = addressInput.value.trim();
+
+        button.disabled = true;
+        button.textContent = "Registrando pedido...";
+
+        try {
+          const orderItems = cart.map((item) => ({
+            product_id: String(item.id),
+            quantity: Number(item.quantity),
+          }));
+
+          // Registrar pedido en Supabase
+          const { data, error } = await supabase.rpc("create_order", {
+            p_order: {
+              customer_name: name,
+              phone,
+              delivery_method: delivery,
+              payment_method: payment,
+              address: delivery === "delivery" ? address : null,
+              items: orderItems,
+            },
+          });
+
+          if (error) throw error;
+
+          const order = data?.[0];
+
+          if (!order) {
+            throw new Error("No se pudo obtener la información del pedido.");
+          }
+
+          // Preparar mensaje de WhatsApp
+          const items = cart.map(
+            (item) =>
+              `• ${item.name}: ${item.quantity} × ${item.weight || "1 kg"} = ${money(item.price * item.quantity)}`,
+          );
+
+          const deliveryMessage =
+            delivery === "delivery"
+              ? `🚚 DELIVERY\n📍 Dirección: ${address}\n💰 Costo de envío: Por confirmar según zona`
+              : "📍 RECOGER EN TIENDA\nPunto de recogida: Plaza San Juanillo\n💰 Envío: Gratis";
+
+          const paymentMessage =
+            payment === "qr"
+              ? "📱 Pago mediante QR\nEnviaré el comprobante por este WhatsApp."
+              : "💵 Pago en efectivo.";
+
+          const message = [
+            "🛒 NUEVO PEDIDO - PORK SHOP",
+            "",
+            `📋 Pedido: #${order.order_id}`,
+            "",
+            "👤 DATOS DEL CLIENTE",
+            `Nombre: ${name}`,
+            `Teléfono: ${phone}`,
+            "",
+            "📦 PRODUCTOS",
+            ...items,
+            "",
+            `💰 TOTAL PRODUCTOS: ${money(Number(order.subtotal))}`,
+            "",
+            deliveryMessage,
+            "",
+            paymentMessage,
+            "",
+            "Quedo atento a la confirmación de mi pedido.",
+          ].join("\n");
+
+          const businessPhone = "59175765639";
+
+          const url = `https://wa.me/${businessPhone}?text=${encodeURIComponent(message)}`;
+
+          // Vaciar carrito después de registrar correctamente
+          localStorage.removeItem("porkshop-cart");
+
+          window.location.href = url;
+        } catch (error) {
+          console.error("Error al registrar pedido:", error);
+
+          alert(
+            error.message ||
+              "No se pudo registrar tu pedido. Intenta nuevamente.",
+          );
+
+          button.disabled = false;
+          button.textContent = "Confirmar compra →";
+        }
+      });
+
+      renderItems();
+      loadCheckoutProducts();
+      // Restaurar el botón cuando regresamos a la página
+      window.addEventListener("pageshow", () => {
+        const button = document.querySelector("#confirm-purchase");
+
+        if (cart.length && cartIsValid) {
+          button.disabled = false;
+          button.textContent = "Confirmar compra →";
+        }
+      });
+    </script>
+  </body>
+</html>

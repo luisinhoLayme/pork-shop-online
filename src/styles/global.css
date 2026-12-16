@@ -1,0 +1,110 @@
+@import url("https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600&display=swap");
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-sans: "DM Sans", sans-serif;
+  --font-serif: "Playfair Display", serif;
+
+  --color-brand: #a52c25;
+  --color-brand-light: #c1362d;
+  --color-brand-deep: #7a1d18;
+  --color-ink: #2a2522;
+  --color-ink-deep: #1d1917;
+  --color-cream: #fbf9f5;
+  --color-cream-soft: #f5f0e7;
+  --color-card: #fffefa;
+  --color-line: #e6dfd3;
+  --color-muted: #7d756b;
+
+  /* Tokens que cambian con el tema */
+  --color-paper: #fffefa;
+  --color-head: #1d1917;
+  --color-body: #665f58;
+  --color-subtle: #9c9286;
+  --color-hair: #ece6db;
+  --color-cream-deep: #efe7d8;
+
+  --ease-soft: cubic-bezier(0.22, 1, 0.36, 1);
+
+  --shadow-soft: 0 1px 2px rgb(42 37 34 / 0.05), 0 8px 24px -8px rgb(42 37 34 / 0.12);
+  --shadow-lift: 0 2px 4px rgb(42 37 34 / 0.05), 0 24px 48px -16px rgb(122 29 24 / 0.28);
+
+  --animate-rise: rise 0.9s var(--ease-soft) both;
+  --animate-settle: settle 1.8s var(--ease-soft) forwards;
+  --animate-pulse-dot: pulse-dot 2.2s infinite;
+
+  @keyframes rise {
+    from {
+      opacity: 0;
+      transform: translateY(18px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+  @keyframes settle {
+    to {
+      transform: scale(1);
+    }
+  }
+  @keyframes pulse-dot {
+    0% {
+      box-shadow: 0 0 0 0 rgb(165 44 37 / 0.45);
+    }
+    70% {
+      box-shadow: 0 0 0 8px rgb(165 44 37 / 0);
+    }
+    100% {
+      box-shadow: 0 0 0 0 rgb(165 44 37 / 0);
+    }
+  }
+}
+
+@layer base {
+  html {
+    color-scheme: light;
+  }
+  html.dark {
+    color-scheme: dark;
+    --color-brand: #d94a40;
+    --color-brand-light: #e5594e;
+    --color-brand-deep: #9c2720;
+    --color-ink: #f1eadf;
+    --color-head: #fffaf0;
+    --color-body: #cdc3b6;
+    --color-subtle: #8d8478;
+    --color-muted: #a79e91;
+    --color-cream: #141110;
+    --color-cream-soft: #1d1916;
+    --color-cream-deep: #110e0d;
+    --color-card: #1e1916;
+    --color-line: #342d29;
+    --color-hair: #2b2420;
+    --shadow-soft: 0 1px 2px rgb(0 0 0 / 0.3), 0 8px 24px -8px rgb(0 0 0 / 0.5);
+    --shadow-lift: 0 2px 4px rgb(0 0 0 / 0.3), 0 24px 48px -16px rgb(217 74 64 / 0.3);
+  }
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5.5rem;
+    -webkit-font-smoothing: antialiased;
+  }
+  button {
+    cursor: pointer;
+  }
+  [hidden] {
+    display: none !important;
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-brand);
+    outline-offset: 3px;
+    border-radius: 8px;
+  }
+}
+
+/* Única utilidad personalizada: textura de grano del hero */
+@utility bg-grain {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .4 0 0 0 0 .3 0 0 0 0 .25 0 0 0 .18 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}

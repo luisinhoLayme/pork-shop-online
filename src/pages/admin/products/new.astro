@@ -1,0 +1,394 @@
+---
+import "../../../styles/global.css";
+
+const title = "Nuevo producto | Pork Shop";
+---
+
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>{title}</title>
+  </head>
+
+  <body class="min-h-screen bg-[#100e0d] text-white antialiased">
+    <main class="mx-auto max-w-4xl px-5 py-10 sm:px-8">
+      <a
+        href="/admin/products"
+        class="mb-8 inline-flex items-center gap-2 text-sm text-stone-400 transition hover:text-white"
+      >
+        ← Volver a productos
+      </a>
+
+      <header class="mb-8">
+        <p class="mb-2 text-xs font-bold uppercase tracking-[0.2em] text-[#d76b61]">
+          Catálogo
+        </p>
+        <h1 class="text-3xl font-bold tracking-tight">Nuevo producto</h1>
+        <p class="mt-2 text-sm text-stone-500">
+          Completa los datos para agregar un producto a tu tienda.
+        </p>
+      </header>
+
+      <form
+        id="product-form"
+        class="space-y-8 rounded-2xl border border-white/10 bg-[#181513] p-5 sm:p-8"
+      >
+        <!-- Información -->
+        <section>
+          <h2 class="mb-5 font-bold">Información del producto</h2>
+
+          <div class="space-y-5">
+            <div>
+              <label
+                for="name"
+                class="mb-2 block text-sm font-medium text-stone-300"
+              >
+                Nombre del producto *
+              </label>
+              <input
+                id="name"
+                name="name"
+                type="text"
+                required
+                maxlength="100"
+                placeholder="Ej. Costilla de cerdo"
+                class="w-full rounded-xl border border-white/10 bg-[#100e0d] px-4 py-3 text-sm outline-none transition placeholder:text-stone-600 focus:border-[#a52c25]"
+              />
+            </div>
+
+            <div>
+              <label
+                for="description"
+                class="mb-2 block text-sm font-medium text-stone-300"
+              >
+                Descripción
+              </label>
+              <textarea
+                id="description"
+                name="description"
+                rows="3"
+                placeholder="Describe brevemente el producto..."
+                class="w-full resize-y rounded-xl border border-white/10 bg-[#100e0d] px-4 py-3 text-sm outline-none transition placeholder:text-stone-600 focus:border-[#a52c25]"
+              ></textarea>
+            </div>
+
+            <div class="grid gap-5 sm:grid-cols-2">
+              <div>
+                <label
+                  for="category"
+                  class="mb-2 block text-sm font-medium text-stone-300"
+                >
+                  Categoría
+                </label>
+                <input
+                  id="category"
+                  name="category"
+                  type="text"
+                  placeholder="Ej. Cortes"
+                  class="w-full rounded-xl border border-white/10 bg-[#100e0d] px-4 py-3 text-sm outline-none transition placeholder:text-stone-600 focus:border-[#a52c25]"
+                />
+              </div>
+
+              <div>
+                <label
+                  for="weight"
+                  class="mb-2 block text-sm font-medium text-stone-300"
+                >
+                  Presentación
+                </label>
+                <input
+                  id="weight"
+                  name="weight"
+                  type="text"
+                  placeholder="Ej. 1 kg o 1 Unidad"
+                  class="w-full rounded-xl border border-white/10 bg-[#100e0d] px-4 py-3 text-sm outline-none transition placeholder:text-stone-600 focus:border-[#a52c25]"
+                />
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <div class="border-t border-white/10"></div>
+
+        <!-- Precios -->
+        <section>
+          <h2 class="mb-5 font-bold">Precios</h2>
+
+          <div class="grid gap-5 sm:grid-cols-2">
+            <div>
+              <label
+                for="price"
+                class="mb-2 block text-sm font-medium text-stone-300"
+              >
+                Precio actual (Bs) *
+              </label>
+              <input
+                id="price"
+                name="price"
+                type="number"
+                min="0.01"
+                step="0.01"
+                required
+                placeholder="0.00"
+                class="w-full rounded-xl border border-white/10 bg-[#100e0d] px-4 py-3 text-sm outline-none transition placeholder:text-stone-600 focus:border-[#a52c25]"
+              />
+            </div>
+
+            <div>
+              <label
+                for="old-price"
+                class="mb-2 block text-sm font-medium text-stone-300"
+              >
+                Precio anterior (Bs)
+              </label>
+              <input
+                id="old-price"
+                name="old_price"
+                type="number"
+                min="0.01"
+                step="0.01"
+                placeholder="Opcional"
+                class="w-full rounded-xl border border-white/10 bg-[#100e0d] px-4 py-3 text-sm outline-none transition placeholder:text-stone-600 focus:border-[#a52c25]"
+              />
+            </div>
+          </div>
+        </section>
+
+        <div class="border-t border-white/10"></div>
+
+        <!-- Imagen -->
+        <section>
+          <h2 class="mb-2 font-bold">Imagen del producto</h2>
+          <p class="mb-5 text-xs text-stone-500">
+            Pega la URL de la imagen que subiste a Cloudinary.
+          </p>
+
+          <label
+            for="image-url"
+            class="mb-2 block text-sm font-medium text-stone-300"
+          >
+            URL de imagen
+          </label>
+
+          <input
+            id="image-url"
+            name="image_url"
+            type="url"
+            placeholder="https://res.cloudinary.com/..."
+            class="w-full rounded-xl border border-white/10 bg-[#100e0d] px-4 py-3 text-sm outline-none transition placeholder:text-stone-600 focus:border-[#a52c25]"
+          />
+
+          <div id="image-preview-container" class="mt-4 hidden">
+            <p class="mb-2 text-xs text-stone-500">Vista previa</p>
+            <img
+              id="image-preview"
+              alt="Vista previa del producto"
+              class="h-48 w-full rounded-xl border border-white/10 object-cover sm:w-64"
+            />
+          </div>
+        </section>
+
+        <div class="border-t border-white/10"></div>
+
+        <!-- Disponibilidad -->
+        <section>
+          <label class="flex cursor-pointer items-center gap-3">
+            <input
+              id="available"
+              name="available"
+              type="checkbox"
+              checked
+              class="h-5 w-5 accent-[#a52c25]"
+            />
+            <span>
+              <span class="block text-sm font-semibold">
+                Producto disponible
+              </span>
+              <span class="mt-1 block text-xs text-stone-500">
+                El producto podrá comprarse desde la tienda.
+              </span>
+            </span>
+          </label>
+        </section>
+
+        <p id="form-message" class="hidden rounded-xl px-4 py-3 text-sm"></p>
+
+        <div class="flex flex-col-reverse gap-3 border-t border-white/10 pt-6 sm:flex-row sm:justify-end">
+          <a
+            href="/admin/products"
+            class="rounded-xl border border-white/10 px-5 py-3 text-center text-sm font-semibold text-stone-300 transition hover:bg-white/5"
+          >
+            Cancelar
+          </a>
+
+          <button
+            id="submit-button"
+            type="submit"
+            class="rounded-xl bg-[#a52c25] px-6 py-3 text-sm font-bold text-white transition hover:bg-[#bd382f] disabled:cursor-not-allowed disabled:opacity-50"
+          >
+            Guardar producto
+          </button>
+        </div>
+      </form>
+    </main>
+
+    <script>
+      import { supabase } from "../../../lib/supabase";
+
+      const form = document.querySelector<HTMLFormElement>("#product-form")!;
+      const button =
+        document.querySelector<HTMLButtonElement>("#submit-button")!;
+      const message =
+        document.querySelector<HTMLParagraphElement>("#form-message")!;
+      const imageInput =
+        document.querySelector<HTMLInputElement>("#image-url")!;
+      const previewContainer = document.querySelector<HTMLDivElement>(
+        "#image-preview-container",
+      )!;
+      const preview =
+        document.querySelector<HTMLImageElement>("#image-preview")!;
+
+      async function checkAdmin() {
+        const {
+          data: { session },
+        } = await supabase.auth.getSession();
+
+        if (!session) {
+          window.location.replace("/admin/login");
+          return false;
+        }
+
+        const { data: profile, error } = await supabase
+          .from("profiles")
+          .select("role")
+          .eq("id", session.user.id)
+          .single();
+
+        if (error || profile?.role !== "admin") {
+          await supabase.auth.signOut();
+          window.location.replace("/admin/login");
+          return false;
+        }
+
+        return true;
+      }
+
+      function showMessage(text: string, success = false) {
+        message.textContent = text;
+        message.className = success
+          ? "rounded-xl bg-green-500/10 px-4 py-3 text-sm text-green-400"
+          : "rounded-xl bg-red-500/10 px-4 py-3 text-sm text-red-400";
+      }
+
+      imageInput.addEventListener("input", () => {
+        const url = imageInput.value.trim();
+
+        if (!url) {
+          previewContainer.classList.add("hidden");
+          preview.removeAttribute("src");
+          return;
+        }
+
+        try {
+          const parsed = new URL(url);
+
+          if (parsed.protocol !== "https:" && parsed.protocol !== "http:") {
+            throw new Error("URL no válida");
+          }
+
+          preview.src = parsed.href;
+          previewContainer.classList.remove("hidden");
+        } catch {
+          previewContainer.classList.add("hidden");
+        }
+      });
+
+      preview.addEventListener("error", () => {
+        previewContainer.classList.add("hidden");
+      });
+
+      form.addEventListener("submit", async (event) => {
+        event.preventDefault();
+
+        message.classList.add("hidden");
+        button.disabled = true;
+        button.textContent = "Guardando...";
+
+        const formData = new FormData(form);
+
+        const name = String(formData.get("name") ?? "").trim();
+        const description = String(formData.get("description") ?? "").trim();
+        const category = String(formData.get("category") ?? "").trim();
+        const weight = String(formData.get("weight") ?? "").trim();
+        const imageUrl = String(formData.get("image_url") ?? "").trim();
+
+        const price = Number(formData.get("price"));
+        const oldPriceValue = String(formData.get("old_price") ?? "").trim();
+        const oldPrice = oldPriceValue ? Number(oldPriceValue) : null;
+
+        const available =
+          document.querySelector<HTMLInputElement>("#available")!.checked;
+
+        if (!name || !Number.isFinite(price) || price <= 0) {
+          showMessage("Ingresa un nombre y un precio válido.");
+          button.disabled = false;
+          button.textContent = "Guardar producto";
+          return;
+        }
+
+        if (
+          oldPrice !== null &&
+          (!Number.isFinite(oldPrice) || oldPrice <= 0)
+        ) {
+          showMessage("El precio anterior debe ser mayor a cero.");
+          button.disabled = false;
+          button.textContent = "Guardar producto";
+          return;
+        }
+
+        if (imageUrl) {
+          try {
+            const parsed = new URL(imageUrl);
+            if (parsed.protocol !== "https:" && parsed.protocol !== "http:") {
+              throw new Error();
+            }
+          } catch {
+            showMessage("La URL de imagen no es válida.");
+            button.disabled = false;
+            button.textContent = "Guardar producto";
+            return;
+          }
+        }
+
+        const { error } = await supabase.from("products").insert({
+          name,
+          description: description || null,
+          category: category || null,
+          weight: weight || null,
+          price,
+          old_price: oldPrice,
+          image_url: imageUrl || null,
+          available,
+        });
+
+        if (error) {
+          showMessage(`No se pudo guardar el producto: ${error.message}`);
+          button.disabled = false;
+          button.textContent = "Guardar producto";
+          return;
+        }
+
+        showMessage("¡Producto registrado correctamente!", true);
+        button.textContent = "Guardado";
+
+        window.setTimeout(() => {
+          window.location.replace("/admin/products");
+        }, 900);
+      });
+
+      checkAdmin();
+    </script>
+  </body>
+</html>

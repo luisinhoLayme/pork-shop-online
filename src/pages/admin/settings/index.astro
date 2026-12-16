@@ -1,0 +1,517 @@
+---
+import "../../../styles/global.css";
+---
+
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>Configuración | Pork Shop Admin</title>
+  </head>
+
+  <body class="min-h-screen bg-[#100e0d] text-white antialiased">
+    <div class="min-h-screen lg:flex">
+      <!-- Sidebar -->
+      <aside class="flex w-full flex-col border-b border-white/10 bg-[#181513] lg:fixed lg:inset-y-0 lg:w-64 lg:border-b-0 lg:border-r">
+        <div class="flex h-20 items-center gap-3 border-b border-white/10 px-6">
+          <div class="flex h-11 w-11 items-center justify-center rounded-xl bg-[#a52c25] text-2xl">
+            🐷
+          </div>
+          <div>
+            <p class="font-black tracking-wide">PORK SHOP</p>
+            <p class="text-xs text-stone-500">Administración</p>
+          </div>
+        </div>
+
+        <nav class="flex gap-2 overflow-x-auto p-4 lg:flex-1 lg:flex-col">
+          <a
+            href="/admin"
+            class="flex shrink-0 items-center gap-3 rounded-xl px-4 py-3 text-sm text-stone-400 transition hover:bg-white/5 hover:text-white"
+          >
+            <span>▦</span>
+            Dashboard
+          </a>
+
+          <a
+            href="/admin/products"
+            class="flex shrink-0 items-center gap-3 rounded-xl px-4 py-3 text-sm text-stone-400 transition hover:bg-white/5 hover:text-white"
+          >
+            <span>▣</span>
+            Productos
+          </a>
+
+          <a
+            href="/admin/orders"
+            class="flex shrink-0 items-center gap-3 rounded-xl px-4 py-3 text-sm text-stone-400 transition hover:bg-white/5 hover:text-white"
+          >
+            <span>▤</span>
+            Pedidos
+          </a>
+
+          <a
+            href="/admin/settings"
+            class="flex shrink-0 items-center gap-3 rounded-xl bg-[#a52c25]/15 px-4 py-3 text-sm font-semibold text-[#e78379]"
+          >
+            <span>⚙</span>
+            Configuración
+          </a>
+        </nav>
+
+        <div class="hidden border-t border-white/10 p-4 lg:block">
+          <a
+            href="/"
+            class="flex items-center gap-3 rounded-xl px-4 py-3 text-sm text-stone-400 transition hover:bg-white/5 hover:text-white"
+          >
+            <span>↗</span>
+            Ver tienda
+          </a>
+
+          <button
+            id="logout-button"
+            class="mt-2 flex w-full items-center gap-3 rounded-xl px-4 py-3 text-sm text-red-400 transition hover:bg-red-500/10"
+          >
+            <span>↪</span>
+            Cerrar sesión
+          </button>
+        </div>
+      </aside>
+
+      <!-- Main -->
+      <main class="min-w-0 flex-1 px-5 py-8 sm:px-8 lg:ml-64 lg:px-10">
+        <header class="mb-10">
+          <p class="text-xs font-bold uppercase tracking-[0.2em] text-[#d76b61]">
+            Administración
+          </p>
+          <h1 class="mt-2 text-3xl font-bold tracking-tight">Configuración</h1>
+          <p class="mt-2 text-sm text-stone-500">
+            Personaliza la campaña principal de tu tienda.
+          </p>
+        </header>
+
+        <div class="grid gap-6 xl:grid-cols-2">
+          <!-- Formulario -->
+          <section class="rounded-2xl border border-white/10 bg-[#181513] p-6">
+            <div class="mb-6">
+              <h2 class="text-lg font-bold">Hero de la tienda</h2>
+              <p class="mt-1 text-sm text-stone-500">
+                Edita el contenido que verán tus clientes.
+              </p>
+            </div>
+
+            <form id="settings-form" class="space-y-6">
+              <fieldset id="settings-fields" disabled class="space-y-6">
+                <!-- Etiqueta -->
+                <div>
+                  <label
+                    for="hero-badge"
+                    class="mb-2 block text-sm font-medium text-stone-300"
+                  >
+                    Etiqueta
+                  </label>
+                  <input
+                    id="hero-badge"
+                    type="text"
+                    maxlength="60"
+                    required
+                    placeholder="Ej. EDICIÓN AÑO NUEVO"
+                    class="w-full rounded-xl border border-white/10 bg-[#100e0d] px-4 py-3 text-sm text-white outline-none transition placeholder:text-stone-600 focus:border-[#a52c25] disabled:opacity-50"
+                  />
+                  <p class="mt-2 text-xs text-stone-500">
+                    Pequeño texto que aparece encima del título.
+                  </p>
+                </div>
+
+                <!-- Título -->
+                <div>
+                  <label
+                    for="hero-title"
+                    class="mb-2 block text-sm font-medium text-stone-300"
+                  >
+                    Título principal
+                  </label>
+                  <input
+                    id="hero-title"
+                    type="text"
+                    maxlength="120"
+                    required
+                    placeholder="Ej. ¡Prepara tu mesa para Año Nuevo!"
+                    class="w-full rounded-xl border border-white/10 bg-[#100e0d] px-4 py-3 text-sm text-white outline-none transition placeholder:text-stone-600 focus:border-[#a52c25] disabled:opacity-50"
+                  />
+                </div>
+
+                <!-- Descripción -->
+                <div>
+                  <label
+                    for="hero-description"
+                    class="mb-2 block text-sm font-medium text-stone-300"
+                  >
+                    Descripción
+                  </label>
+                  <textarea
+                    id="hero-description"
+                    rows="4"
+                    maxlength="300"
+                    required
+                    placeholder="Describe lo que tienes disponible..."
+                    class="w-full resize-y rounded-xl border border-white/10 bg-[#100e0d] px-4 py-3 text-sm text-white outline-none transition placeholder:text-stone-600 focus:border-[#a52c25] disabled:opacity-50"
+                  ></textarea>
+                </div>
+
+                <!-- Texto del botón -->
+                <div>
+                  <label
+                    for="hero-button-text"
+                    class="mb-2 block text-sm font-medium text-stone-300"
+                  >
+                    Texto del botón
+                  </label>
+                  <input
+                    id="hero-button-text"
+                    type="text"
+                    maxlength="40"
+                    required
+                    placeholder="Ej. Reservar mi pedido"
+                    class="w-full rounded-xl border border-white/10 bg-[#100e0d] px-4 py-3 text-sm text-white outline-none transition placeholder:text-stone-600 focus:border-[#a52c25] disabled:opacity-50"
+                  />
+                </div>
+
+                <!-- Imagen -->
+                <div>
+                  <label
+                    for="hero-image-url"
+                    class="mb-2 block text-sm font-medium text-stone-300"
+                  >
+                    Imagen del Hero
+                  </label>
+                  <input
+                    id="hero-image-url"
+                    type="url"
+                    placeholder="https://res.cloudinary.com/..."
+                    class="w-full rounded-xl border border-white/10 bg-[#100e0d] px-4 py-3 text-sm text-white outline-none transition placeholder:text-stone-600 focus:border-[#a52c25] disabled:opacity-50"
+                  />
+                  <p class="mt-2 text-xs text-stone-500">
+                    Pega la URL de tu imagen alojada en Cloudinary.
+                  </p>
+                </div>
+              </fieldset>
+
+              <p id="form-message" class="text-sm" aria-live="polite"></p>
+
+              <button
+                id="save-button"
+                type="submit"
+                disabled
+                class="w-full rounded-xl bg-[#a52c25] px-5 py-3 text-sm font-bold text-white transition hover:bg-[#bd382f] disabled:cursor-not-allowed disabled:opacity-50"
+              >
+                Guardar cambios
+              </button>
+            </form>
+          </section>
+
+          <!-- Vista previa -->
+          <section class="space-y-4">
+            <div>
+              <h2 class="text-lg font-bold">Vista previa</h2>
+              <p class="mt-1 text-sm text-stone-500">
+                Así se verá el contenido de tu Hero.
+              </p>
+            </div>
+
+            <div class="overflow-hidden rounded-2xl border border-white/10 bg-[#181513]">
+              <div class="relative overflow-hidden bg-[#211815]">
+                <img
+                  id="preview-image"
+                  src=""
+                  alt="Vista previa del Hero"
+                  class="hidden h-52 w-full object-cover"
+                />
+
+                <div
+                  id="preview-image-placeholder"
+                  class="flex h-52 items-center justify-center bg-[#211815] text-5xl"
+                >
+                  🥩
+                </div>
+
+                <div class="absolute inset-0 bg-gradient-to-t from-[#211815] via-[#211815]/40 to-transparent"></div>
+
+                <div class="absolute bottom-0 left-0 right-0 p-6 sm:p-8">
+                  <span
+                    id="preview-badge"
+                    class="text-xs font-bold tracking-[0.2em] text-[#e78379]"
+                  >
+                    EDICIÓN AÑO NUEVO
+                  </span>
+
+                  <h2
+                    id="preview-title"
+                    class="mt-4 text-3xl font-black leading-tight tracking-tight sm:text-4xl"
+                  >
+                    Cargando...
+                  </h2>
+
+                  <p
+                    id="preview-description"
+                    class="mt-4 max-w-md text-sm leading-7 text-stone-300"
+                  >
+                    Cargando descripción...
+                  </p>
+
+                  <div
+                    id="preview-button"
+                    class="mt-6 inline-flex rounded-xl bg-[#a52c25] px-5 py-3 text-sm font-bold text-white"
+                  >
+                    Reservar mi pedido →
+                  </div>
+                </div>
+              </div>
+
+              <div class="border-t border-white/10 p-4">
+                <p class="text-xs text-stone-500">
+                  Esta es una vista previa del Hero. Los cambios se mostrarán en
+                  la tienda después de guardarlos.
+                </p>
+              </div>
+            </div>
+          </section>
+        </div>
+
+        <!-- Mobile actions -->
+        <div class="mt-8 border-t border-white/10 pt-5 lg:hidden">
+          <a href="/" class="text-sm text-stone-400">
+            Ver tienda
+          </a>
+          <button id="logout-button-mobile" class="ml-5 text-sm text-red-400">
+            Cerrar sesión
+          </button>
+        </div>
+      </main>
+    </div>
+
+    <script>
+      import { supabase } from "../../../lib/supabase";
+
+      type SiteSettings = {
+        id: number;
+        hero_badge: string;
+        hero_title: string;
+        hero_description: string;
+        hero_button_text: string;
+        hero_image_url: string;
+      };
+
+      const form = document.querySelector<HTMLFormElement>("#settings-form")!;
+      const fields =
+        document.querySelector<HTMLFieldSetElement>("#settings-fields")!;
+
+      const badgeInput =
+        document.querySelector<HTMLInputElement>("#hero-badge")!;
+      const titleInput =
+        document.querySelector<HTMLInputElement>("#hero-title")!;
+      const descriptionInput =
+        document.querySelector<HTMLTextAreaElement>("#hero-description")!;
+      const buttonInput =
+        document.querySelector<HTMLInputElement>("#hero-button-text")!;
+      const imageInput =
+        document.querySelector<HTMLInputElement>("#hero-image-url")!;
+
+      const previewBadge =
+        document.querySelector<HTMLSpanElement>("#preview-badge")!;
+      const previewTitle =
+        document.querySelector<HTMLHeadingElement>("#preview-title")!;
+      const previewDescription = document.querySelector<HTMLParagraphElement>(
+        "#preview-description",
+      )!;
+      const previewButton =
+        document.querySelector<HTMLDivElement>("#preview-button")!;
+      const previewImage =
+        document.querySelector<HTMLImageElement>("#preview-image")!;
+      const imagePlaceholder = document.querySelector<HTMLDivElement>(
+        "#preview-image-placeholder",
+      )!;
+
+      const message =
+        document.querySelector<HTMLParagraphElement>("#form-message")!;
+      const saveButton =
+        document.querySelector<HTMLButtonElement>("#save-button")!;
+
+      function updatePreview() {
+        previewBadge.textContent = badgeInput.value || "Tu etiqueta";
+        previewTitle.textContent =
+          titleInput.value || "Tu título aparecerá aquí";
+        previewDescription.textContent =
+          descriptionInput.value || "Tu descripción aparecerá aquí";
+        previewButton.textContent = `${buttonInput.value || "Tu botón"} →`;
+
+        const imageUrl = imageInput.value.trim();
+
+        if (!imageUrl) {
+          previewImage.classList.add("hidden");
+          imagePlaceholder.classList.remove("hidden");
+          return;
+        }
+
+        previewImage.src = imageUrl;
+      }
+
+      previewImage.addEventListener("load", () => {
+        previewImage.classList.remove("hidden");
+        imagePlaceholder.classList.add("hidden");
+      });
+
+      previewImage.addEventListener("error", () => {
+        previewImage.classList.add("hidden");
+        imagePlaceholder.classList.remove("hidden");
+      });
+
+      async function initialize() {
+        const {
+          data: { session },
+        } = await supabase.auth.getSession();
+
+        if (!session) {
+          window.location.replace("/admin/login");
+          return;
+        }
+
+        const { data: profile, error: profileError } = await supabase
+          .from("profiles")
+          .select("role")
+          .eq("id", session.user.id)
+          .single();
+
+        if (profileError || profile?.role !== "admin") {
+          await supabase.auth.signOut();
+          window.location.replace("/admin/login");
+          return;
+        }
+
+        const { data, error } = await supabase
+          .from("site_settings")
+          .select("*")
+          .eq("id", 1)
+          .single();
+
+        if (error) {
+          message.textContent =
+            "No se pudo cargar la configuración: " + error.message;
+          message.className = "text-sm text-red-400";
+          return;
+        }
+
+        const settings = data as SiteSettings;
+
+        badgeInput.value = settings.hero_badge ?? "";
+        titleInput.value = settings.hero_title ?? "";
+        descriptionInput.value = settings.hero_description ?? "";
+        buttonInput.value = settings.hero_button_text ?? "";
+        imageInput.value = settings.hero_image_url ?? "";
+
+        updatePreview();
+
+        fields.disabled = false;
+        saveButton.disabled = false;
+      }
+
+      // Actualizar vista previa al escribir
+      [
+        badgeInput,
+        titleInput,
+        descriptionInput,
+        buttonInput,
+        imageInput,
+      ].forEach((input) => {
+        input.addEventListener("input", updatePreview);
+      });
+
+      // Guardar configuración
+      form.addEventListener("submit", async (event) => {
+        event.preventDefault();
+
+        const heroBadge = badgeInput.value.trim();
+        const heroTitle = titleInput.value.trim();
+        const heroDescription = descriptionInput.value.trim();
+        const heroButtonText = buttonInput.value.trim();
+        const heroImageUrl = imageInput.value.trim();
+
+        if (!heroBadge || !heroTitle || !heroDescription || !heroButtonText) {
+          message.textContent = "Completa todos los campos obligatorios.";
+          message.className = "text-sm text-amber-400";
+          return;
+        }
+
+        if (heroImageUrl) {
+          try {
+            const url = new URL(heroImageUrl);
+
+            if (url.protocol !== "https:") {
+              throw new Error("La URL debe utilizar HTTPS.");
+            }
+          } catch {
+            message.textContent = "Introduce una URL válida de imagen.";
+            message.className = "text-sm text-amber-400";
+            return;
+          }
+        }
+
+        saveButton.disabled = true;
+        saveButton.textContent = "Guardando...";
+        message.textContent = "";
+
+        const { error } = await supabase
+          .from("site_settings")
+          .update({
+            hero_badge: heroBadge,
+            hero_title: heroTitle,
+            hero_description: heroDescription,
+            hero_button_text: heroButtonText,
+            hero_image_url: heroImageUrl,
+            updated_at: new Date().toISOString(),
+          })
+          .eq("id", 1);
+
+        if (error) {
+          message.textContent =
+            "No se pudieron guardar los cambios: " + error.message;
+          message.className = "text-sm text-red-400";
+        } else {
+          message.textContent = "¡Configuración actualizada correctamente!";
+          message.className = "text-sm text-emerald-400";
+        }
+
+        saveButton.disabled = false;
+        saveButton.textContent = "Guardar cambios";
+      });
+
+      // Cerrar sesión
+      async function logout() {
+        const { error } = await supabase.auth.signOut();
+
+        if (error) {
+          message.textContent = error.message;
+          message.className = "text-sm text-red-400";
+          return;
+        }
+
+        window.location.replace("/admin/login");
+      }
+
+      document
+        .querySelector("#logout-button")
+        ?.addEventListener("click", logout);
+      document
+        .querySelector("#logout-button-mobile")
+        ?.addEventListener("click", logout);
+
+      initialize().catch((error) => {
+        message.textContent =
+          error instanceof Error
+            ? error.message
+            : "Ocurrió un error inesperado.";
+
+        message.className = "text-sm text-red-400";
+      });
+    </script>
+  </body>
+</html>
