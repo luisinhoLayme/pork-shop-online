@@ -42,7 +42,7 @@ const qrImage = "/qr-negocio.jpg";
           PORK<span class="-ml-2 text-brand">SHOP</span>
         </a>
 
-        <div class="flex items-center gap-4">
+        <div class="flex pl-10 items-center gap-4">
           <a
             href="/"
             class="flex items-center gap-2 text-sm font-semibold text-muted transition hover:text-brand"
@@ -443,6 +443,25 @@ const qrImage = "/qr-negocio.jpg";
       </form>
     </main>
 
+    <div
+      id="checkout-error-toast"
+      role="alert"
+      aria-live="assertive"
+      class="pointer-events-none fixed inset-x-4 bottom-5 z-80 mx-auto flex max-w-lg translate-y-4 items-start gap-3 rounded-2xl border border-red-200 bg-card p-4 text-ink opacity-0 shadow-2xl shadow-black/15 transition-all duration-300 [&.active]:pointer-events-auto [&.active]:translate-y-0 [&.active]:opacity-100"
+    >
+      <span class="flex size-10 shrink-0 items-center justify-center rounded-full bg-red-100 text-lg text-red-700" aria-hidden="true">!</span>
+      <div class="min-w-0 flex-1">
+        <strong class="block text-sm font-bold text-head">No pudimos registrar tu pedido</strong>
+        <p id="checkout-error-message" class="mt-1 text-sm leading-relaxed text-muted"></p>
+      </div>
+      <button
+        id="close-checkout-error"
+        type="button"
+        aria-label="Cerrar aviso"
+        class="flex size-8 shrink-0 items-center justify-center rounded-full text-muted transition hover:bg-cream-soft hover:text-head"
+      >✕</button>
+    </div>
+
     <footer class="border-t border-line bg-card px-5 py-8 text-center">
       <p class="font-extrabold tracking-tight text-head">PORK SHOP</p>
       <p class="mt-2 text-xs text-subtle">Carne fresca y de calidad.</p>
@@ -450,10 +469,56 @@ const qrImage = "/qr-negocio.jpg";
 
     <script>
       import { supabase } from "../lib/supabase";
-      const money = (value) => `Bs ${value.toFixed(2)}`;
+
+      interface CartItem {
+        id: number | string;
+        name: string;
+        description?: string | null;
+        weight?: string;
+        price: number;
+        oldPrice?: number;
+        image?: string | null;
+        category?: string;
+        available: boolean;
+        quantity: number;
+      }
+
+      interface ProductRecord {
+        id: number | string;
+        name: string;
+        price: number;
+        image_url: string | null;
+        weight: string | null;
+        available: boolean;
+      }
+
+      interface OrderRecord {
+        order_id: number | string;
+        subtotal: number | string;
+      }
+
+      const money = (value: number): string => `Bs ${value.toFixed(2)}`;
+
+      const errorToast = document.querySelector<HTMLDivElement>("#checkout-error-toast")!;
+      const errorMessage = document.querySelector<HTMLParagraphElement>("#checkout-error-message")!;
+      let errorToastTimer: number | undefined;
+
+      function showCheckoutError(message: string): void {
+        window.clearTimeout(errorToastTimer);
+        errorMessage.textContent = message;
+        errorToast.classList.add("active");
+        errorToastTimer = window.setTimeout(() => {
+          errorToast.classList.remove("active");
+        }, 6000);
+      }
+
+      document.querySelector<HTMLButtonElement>("#close-checkout-error")!.addEventListener("click", () => {
+        window.clearTimeout(errorToastTimer);
+        errorToast.classList.remove("active");
+      });
 
       // Tema claro / oscuro
-      const themeToggle = document.querySelector("#theme-toggle");
+      const themeToggle = document.querySelector<HTMLButtonElement>("#theme-toggle")!;
       themeToggle.setAttribute(
         "aria-pressed",
         String(document.documentElement.classList.contains("dark")),
@@ -466,31 +531,31 @@ const qrImage = "/qr-negocio.jpg";
         themeToggle.setAttribute("aria-pressed", String(dark));
       });
 
-      let cart = [];
+      let cart: CartItem[] = [];
 
       try {
-        cart = JSON.parse(localStorage.getItem("porkshop-cart") || "[]");
-        if (!Array.isArray(cart)) cart = [];
+        const savedCart = JSON.parse(localStorage.getItem("porkshop-cart") ?? "[]") as unknown;
+        cart = Array.isArray(savedCart) ? (savedCart as CartItem[]) : [];
       } catch {
         cart = [];
       }
 
-      const itemsContainer = document.querySelector("#checkout-items");
-      const subtotalElement = document.querySelector("#checkout-subtotal");
-      const totalElement = document.querySelector("#checkout-total");
-      const deliveryElement = document.querySelector("#checkout-delivery");
+      const itemsContainer = document.querySelector<HTMLDivElement>("#checkout-items")!;
+      const subtotalElement = document.querySelector<HTMLElement>("#checkout-subtotal")!;
+      const totalElement = document.querySelector<HTMLElement>("#checkout-total")!;
+      const deliveryElement = document.querySelector<HTMLElement>("#checkout-delivery")!;
 
-      const form = document.querySelector("#checkout-form");
-      const deliveryFields = document.querySelector("#delivery-fields");
-      const pickupInfo = document.querySelector("#pickup-info");
-      const addressInput = document.querySelector("#customer-address");
-      const qrInfo = document.querySelector("#qr-info");
+      const form = document.querySelector<HTMLFormElement>("#checkout-form")!;
+      const deliveryFields = document.querySelector<HTMLDivElement>("#delivery-fields")!;
+      const pickupInfo = document.querySelector<HTMLDivElement>("#pickup-info")!;
+      const addressInput = document.querySelector<HTMLTextAreaElement>("#customer-address")!;
+      const qrInfo = document.querySelector<HTMLDivElement>("#qr-info")!;
 
       let subtotal = 0;
       let cartIsValid = true;
 
-      async function loadCheckoutProducts() {
-        const button = document.querySelector("#confirm-purchase");
+      async function loadCheckoutProducts(): Promise<void> {
+        const button = document.querySelector<HTMLButtonElement>("#confirm-purchase")!;
 
         if (!cart.length) {
           renderItems();
@@ -511,7 +576,7 @@ const qrImage = "/qr-negocio.jpg";
           if (error) throw error;
 
           const productsMap = new Map(
-            data.map((product) => [Number(product.id), product]),
+            (data as ProductRecord[]).map((product) => [Number(product.id), product]),
           );
 
           cart = cart.map((item) => {
@@ -525,8 +590,8 @@ const qrImage = "/qr-negocio.jpg";
               ...item,
               name: product.name,
               price: Number(product.price),
-              image: product.image_url,
-              weight: product.weight,
+              image: product.image_url ?? item.image ?? "",
+              weight: product.weight ?? item.weight ?? "",
               available: product.available,
             };
           });
@@ -612,9 +677,9 @@ ${item.quantity} × ${item.weight || "1 kg"} · ${money(item.price)} c/u
             );
           }
 
-          document.querySelector("#confirm-purchase").disabled = true;
+          document.querySelector<HTMLButtonElement>("#confirm-purchase")!.disabled = true;
           document
-            .querySelector("#confirm-purchase")
+            .querySelector<HTMLButtonElement>("#confirm-purchase")!
             .classList.add("opacity-50");
           return;
         }
@@ -649,7 +714,7 @@ ${item.quantity} × ${item.weight || "1 kg"} · ${money(item.price)} c/u
       }
 
       // Delivery / Pickup
-      document.querySelectorAll('input[name="delivery"]').forEach((input) => {
+      document.querySelectorAll<HTMLInputElement>('input[name="delivery"]').forEach((input) => {
         input.addEventListener("change", () => {
           const isDelivery = input.value === "delivery" && input.checked;
 
@@ -660,8 +725,8 @@ ${item.quantity} × ${item.weight || "1 kg"} · ${money(item.price)} c/u
 
           deliveryElement.textContent = isDelivery ? "Por confirmar" : "Gratis";
 
-          document.querySelectorAll(".delivery-card").forEach((card) => {
-            const selected = card.querySelector("input").checked;
+          document.querySelectorAll<HTMLElement>(".delivery-card").forEach((card) => {
+            const selected = card.querySelector<HTMLInputElement>("input")?.checked ?? false;
 
             card.classList.toggle("border-brand", selected);
             card.classList.toggle("bg-brand/5", selected);
@@ -671,12 +736,12 @@ ${item.quantity} × ${item.weight || "1 kg"} · ${money(item.price)} c/u
       });
 
       // Payment
-      document.querySelectorAll('input[name="payment"]').forEach((input) => {
+      document.querySelectorAll<HTMLInputElement>('input[name="payment"]').forEach((input) => {
         input.addEventListener("change", () => {
           qrInfo.hidden = input.value !== "qr" || !input.checked;
 
           document.querySelectorAll(".payment-card").forEach((card) => {
-            const selected = card.querySelector("input").checked;
+            const selected = card.querySelector<HTMLInputElement>("input")?.checked ?? false;
 
             card.classList.toggle("border-brand", selected);
             card.classList.toggle("bg-brand/5", selected);
@@ -686,24 +751,24 @@ ${item.quantity} × ${item.weight || "1 kg"} · ${money(item.price)} c/u
       });
 
       // Registrar pedido y continuar por WhatsApp
-      form.addEventListener("submit", async (event) => {
+      form.addEventListener("submit", async (event: SubmitEvent) => {
         if (!cart.length || !cartIsValid) return;
         event.preventDefault();
 
         if (!cart.length) return;
 
-        const button = document.querySelector("#confirm-purchase");
+        const button = document.querySelector<HTMLButtonElement>("#confirm-purchase")!;
 
-        const name = document.querySelector("#customer-name").value.trim();
-        const phone = document.querySelector("#customer-phone").value.trim();
+        const name = document.querySelector<HTMLInputElement>("#customer-name")!.value.trim();
+        const phone = document.querySelector<HTMLInputElement>("#customer-phone")!.value.trim();
 
-        const delivery = form.querySelector(
+        const delivery = form.querySelector<HTMLInputElement>(
           'input[name="delivery"]:checked',
-        ).value;
+        )!.value;
 
-        const payment = form.querySelector(
+        const payment = form.querySelector<HTMLInputElement>(
           'input[name="payment"]:checked',
-        ).value;
+        )!.value;
 
         const address = addressInput.value.trim();
 
@@ -772,6 +837,8 @@ ${item.quantity} × ${item.weight || "1 kg"} · ${money(item.price)} c/u
             "",
             "Quedo atento a la confirmación de mi pedido.",
           ].join("\n");
+console.log("Emoji test:", "🚚 📍 💰");
+console.log("Message:", message);
 
           const businessPhone = "59175765639";
 
@@ -784,9 +851,10 @@ ${item.quantity} × ${item.weight || "1 kg"} · ${money(item.price)} c/u
         } catch (error) {
           console.error("Error al registrar pedido:", error);
 
-          alert(
-            error.message ||
-              "No se pudo registrar tu pedido. Intenta nuevamente.",
+          showCheckoutError(
+            error instanceof Error && error.message
+              ? error.message
+              : "Intenta nuevamente en unos momentos.",
           );
 
           button.disabled = false;
@@ -798,7 +866,7 @@ ${item.quantity} × ${item.weight || "1 kg"} · ${money(item.price)} c/u
       loadCheckoutProducts();
       // Restaurar el botón cuando regresamos a la página
       window.addEventListener("pageshow", () => {
-        const button = document.querySelector("#confirm-purchase");
+        const button = document.querySelector<HTMLButtonElement>("#confirm-purchase")!;
 
         if (cart.length && cartIsValid) {
           button.disabled = false;

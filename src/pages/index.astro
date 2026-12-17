@@ -446,6 +446,22 @@ const jsonLd = {
     <script>
       import { supabase } from "../lib/supabase";
 
+      interface Product {
+        id: number;
+        name: string;
+        description: string | null;
+        weight: string;
+        price: number;
+        oldPrice: number;
+        image: string;
+        category: string;
+        available: boolean;
+      }
+
+      interface CartItem extends Product {
+        quantity: number;
+      }
+
       const heroImage =
         document.querySelector<HTMLImageElement>("#hero-image")!;
       const imagePlaceholder = document.querySelector<HTMLDivElement>(
@@ -520,9 +536,9 @@ const jsonLd = {
         }
       }
 
-      let products = [];
+      let products: Product[] = [];
 
-      async function loadProducts() {
+      async function loadProducts(): Promise<void> {
         const { data, error } = await supabase
           .from("products")
           .select("*")
@@ -531,7 +547,7 @@ const jsonLd = {
         if (error) {
           console.error("Error cargando productos:", error.message);
 
-          document.querySelector("#products-grid").textContent =
+          document.querySelector<HTMLDivElement>("#products-grid")!.textContent =
             "No pudimos cargar los productos. Intenta nuevamente.";
 
           return;
@@ -552,8 +568,8 @@ const jsonLd = {
         renderProducts();
       }
 
-      function renderProducts() {
-        const grid = document.querySelector("#products-grid");
+      function renderProducts(): void {
+        const grid = document.querySelector<HTMLDivElement>("#products-grid")!;
 
         grid.innerHTML = products
           .map((product) => {
@@ -623,35 +639,39 @@ const jsonLd = {
           .join("");
       }
 
-      let cart = JSON.parse(localStorage.getItem("porkshop-cart")) || [];
+      let cart: CartItem[] = (() => {
+        try {
+          const saved = JSON.parse(localStorage.getItem("porkshop-cart") ?? "[]") as unknown;
+          return Array.isArray(saved) ? (saved as CartItem[]) : [];
+        } catch {
+          return [];
+        }
+      })();
 
-      function saveCart() {
+      function saveCart(): void {
         localStorage.setItem("porkshop-cart", JSON.stringify(cart));
       }
 
-      const drawer = document.querySelector("#cart-drawer");
-      const overlay = document.querySelector("#overlay");
-      const cartItems = document.querySelector("#cart-items");
+      const drawer = document.querySelector<HTMLDivElement>("#cart-drawer")!;
+      const overlay = document.querySelector<HTMLDivElement>("#overlay")!;
+      const cartItems = document.querySelector<HTMLDivElement>("#cart-items")!;
 
-      const money = (value) => `Bs ${value.toFixed(2)}`;
+      const money = (value: number): string => `Bs ${value.toFixed(2)}`;
 
-      function openCart() {
+      function openCart(): void {
         drawer.classList.add("active");
         overlay.classList.add("active");
       }
 
-      function closeCart() {
+      function closeCart(): void {
         drawer.classList.remove("active");
         overlay.classList.remove("active");
       }
 
-      document.querySelector("#open-cart").addEventListener("click", openCart);
-      document
-        .querySelector("#close-cart")
-        .addEventListener("click", closeCart);
-      overlay.addEventListener("click", closeCart);
+      document.querySelector<HTMLButtonElement>("#open-cart")!.addEventListener("click", openCart);
+      document.querySelector<HTMLButtonElement>("#close-cart")!.addEventListener("click", closeCart);
 
-      function addProduct(id) {
+      function addProduct(id: number): void {
         const product = products.find((p) => p.id === id);
 
         if (!product || !product.available) {
@@ -669,7 +689,7 @@ const jsonLd = {
         renderCart();
       }
 
-      function changeQuantity(id, amount) {
+      function changeQuantity(id: number, amount: number) {
         const item = cart.find((p) => p.id === id);
         if (!item) return;
 
@@ -682,7 +702,7 @@ const jsonLd = {
         renderCart();
       }
 
-      function removeProduct(id) {
+      function removeProduct(id: number) {
         cart = cart.filter((item) => item.id !== id);
         renderCart();
       }
@@ -696,8 +716,8 @@ const jsonLd = {
           0,
         );
 
-        document.querySelector("#cart-count").textContent = count;
-        document.querySelector("#cart-total").textContent = money(total);
+        document.querySelector<HTMLSpanElement>("#cart-count")!.textContent = String(count);
+        document.querySelector<HTMLElement>("#cart-total")!.textContent = money(total);
 
         if (!cart.length) {
           cartItems.innerHTML = `
@@ -743,17 +763,17 @@ const jsonLd = {
       }
 
       document
-        .querySelector("#products-grid")
-        .addEventListener("click", (e) => {
-          const button = e.target.closest("[data-add]");
+        .querySelector<HTMLDivElement>("#products-grid")!
+        .addEventListener("click", (event: MouseEvent) => {
+          const button = (event.target as Element).closest<HTMLButtonElement>("[data-add]");
           if (!button) return;
 
           addProduct(Number(button.dataset.add));
           openCart();
         });
 
-      cartItems.addEventListener("click", (e) => {
-        const button = e.target.closest("[data-action]");
+      cartItems.addEventListener("click", (event: MouseEvent) => {
+        const button = (event.target as Element).closest<HTMLButtonElement>("[data-action]");
         if (!button) return;
 
         const id = Number(button.dataset.id);
@@ -767,21 +787,21 @@ const jsonLd = {
         changeQuantity(id, action === "plus" ? 1 : -1);
       });
 
-      document.querySelector("#search").addEventListener("input", (e) => {
-        const query = e.target.value.toLowerCase().trim();
+      document.querySelector<HTMLInputElement>("#search")!.addEventListener("input", (event: Event) => {
+        const query = (event.target as HTMLInputElement).value.toLowerCase().trim();
         let visible = 0;
 
-        document.querySelectorAll(".product-card").forEach((card) => {
-          const match = card.dataset.name.includes(query);
+        document.querySelectorAll<HTMLElement>(".product-card").forEach((card) => {
+          const match = card.dataset.name?.includes(query) ?? false;
           card.hidden = !match;
           if (match) visible++;
         });
 
-        document.querySelector("#empty-results").hidden = visible !== 0;
+        document.querySelector<HTMLElement>("#empty-results")!.hidden = visible !== 0;
       });
 
       // checkout
-      document.querySelector("#checkout").addEventListener("click", () => {
+      document.querySelector<HTMLButtonElement>("#checkout")!.addEventListener("click", () => {
         if (!cart.length) {
           alert("Tu carrito está vacío.");
           return;
@@ -792,7 +812,7 @@ const jsonLd = {
       //fin checkout
 
       // Tema claro / oscuro
-      const themeToggle = document.querySelector("#theme-toggle");
+      const themeToggle = document.querySelector<HTMLButtonElement>("#theme-toggle")!;
       themeToggle.setAttribute(
         "aria-pressed",
         String(document.documentElement.classList.contains("dark")),
@@ -806,10 +826,10 @@ const jsonLd = {
       });
 
       // Menú hamburguesa (móvil)
-      const burger = document.querySelector("#burger");
-      const mobileMenu = document.querySelector("#mobile-menu");
+      const burger = document.querySelector<HTMLButtonElement>("#burger")!;
+      const mobileMenu = document.querySelector<HTMLDivElement>("#mobile-menu")!;
 
-      function setMenu(open) {
+      function setMenu(open: boolean): void {
         mobileMenu.classList.toggle("open", open);
         burger.setAttribute("aria-expanded", String(open));
         burger.setAttribute("aria-label", open ? "Cerrar menú" : "Abrir menú");
@@ -819,13 +839,13 @@ const jsonLd = {
         setMenu(!mobileMenu.classList.contains("open")),
       );
       mobileMenu
-        .querySelectorAll("a")
-        .forEach((a) => a.addEventListener("click", () => setMenu(false)));
+        .querySelectorAll<HTMLAnchorElement>("a")
+        .forEach((link) => link.addEventListener("click", () => setMenu(false)));
       document
-        .querySelector("#open-cart")
+        .querySelector<HTMLButtonElement>("#open-cart")!
         .addEventListener("click", () => setMenu(false));
-      document.addEventListener("keydown", (e) => {
-        if (e.key === "Escape") setMenu(false);
+      document.addEventListener("keydown", (event: KeyboardEvent) => {
+        if (event.key === "Escape") setMenu(false);
       });
 
       renderCart();
