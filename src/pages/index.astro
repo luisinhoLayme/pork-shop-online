@@ -117,7 +117,11 @@ const jsonLd = {
         id="open-cart"
         class="flex items-center gap-2 rounded-full border border-ink-deep bg-ink-deep px-3 py-2 text-sm font-semibold text-paper shadow-lg shadow-black/40 transition duration-300 ease-soft hover:-translate-y-px hover:border-brand hover:bg-brand dark:border-line dark:bg-cream-soft dark:text-head dark:hover:text-white hover:shadow-brand/50 active:scale-95 sm:px-4"
       >
-        <span>🛒</span>
+        <svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M3 4h2l2.4 11.2a2 2 0 0 0 2 1.6h7.8a2 2 0 0 0 2-1.6L21 8H6" />
+          <circle cx="9" cy="20" r="1" />
+          <circle cx="19" cy="20" r="1" />
+        </svg>
         <span class="hidden sm:inline">Mi carrito</span>
         <span
           id="cart-count"
@@ -399,6 +403,32 @@ const jsonLd = {
       </small>
     </footer>
 
+    <div
+      id="empty-cart-toast"
+      role="status"
+      aria-live="polite"
+      class="pointer-events-none fixed right-4 bottom-5 z-[80] flex w-[calc(100%-2rem)] max-w-sm translate-y-4 items-center gap-3 rounded-2xl border border-brand/15 bg-card p-4 text-ink opacity-0 shadow-2xl shadow-black/15 ring-1 ring-black/5 transition-all duration-300 ease-soft sm:right-6 sm:bottom-6 [&.active]:pointer-events-auto [&.active]:translate-y-0 [&.active]:opacity-100"
+    >
+      <div class="flex size-11 shrink-0 items-center justify-center rounded-full bg-brand/10 text-brand" aria-hidden="true">
+        <svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M3 4h2l2.4 11.2a2 2 0 0 0 2 1.6h7.8a2 2 0 0 0 2-1.6L21 8H6" />
+          <circle cx="9" cy="20" r="1" />
+          <circle cx="19" cy="20" r="1" />
+        </svg>
+      </div>
+      <div class="min-w-0 flex-1">
+        <strong class="block text-sm font-extrabold text-head">Tu carrito está vacío</strong>
+        <p class="mt-0.5 text-xs leading-relaxed text-muted">Agrega tus cortes favoritos para comenzar.</p>
+        <a href="#productos" id="empty-cart-shop-link" class="mt-2 inline-flex text-xs font-bold text-brand hover:underline">Ver productos →</a>
+      </div>
+      <button
+        id="close-empty-cart-toast"
+        type="button"
+        aria-label="Cerrar aviso"
+        class="flex size-8 shrink-0 items-center justify-center rounded-full text-muted transition hover:bg-cream-soft hover:text-head"
+      >✕</button>
+    </div>
+
     <!-- Cart drawer -->
     <div
       id="overlay"
@@ -421,9 +451,18 @@ const jsonLd = {
       </div>
 
       <div id="cart-items" class="flex-1 overflow-y-auto py-3 [scrollbar-color:#d9cfbe_transparent] [scrollbar-width:thin]">
-        <p class="py-12 text-center text-sm text-subtle">
-          Tu carrito está vacío.
-        </p>
+        <div class="flex h-full min-h-72 flex-col items-center justify-center px-6 text-center">
+          <div class="mb-5 flex size-24 items-center justify-center rounded-full bg-brand/10 text-brand ring-1 ring-brand/10" aria-hidden="true">
+            <svg class="size-11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M3 4h2l2.4 11.2a2 2 0 0 0 2 1.6h7.8a2 2 0 0 0 2-1.6L21 8H6" />
+              <circle cx="9" cy="20" r="1" />
+              <circle cx="19" cy="20" r="1" />
+            </svg>
+          </div>
+          <h3 class="font-serif text-xl font-bold text-head">Tu carrito está vacío</h3>
+          <p class="mt-2 max-w-64 text-sm leading-relaxed text-muted">Todavía no agregaste productos. ¡Elige tus cortes favoritos y arma tu pedido!</p>
+          <a href="#productos" class="mt-5 inline-flex items-center gap-2 rounded-full bg-brand px-5 py-2.5 text-sm font-bold text-white shadow-lg shadow-brand/20 transition hover:-translate-y-0.5 hover:bg-brand-deep">Ver productos <span aria-hidden="true">→</span></a>
+        </div>
       </div>
 
       <div class="border-t border-hair pt-5">
@@ -721,7 +760,18 @@ const jsonLd = {
 
         if (!cart.length) {
           cartItems.innerHTML = `
-      <p class="py-12 text-center text-sm text-subtle">Tu carrito está vacío.</p>
+      <div class="flex h-full min-h-72 flex-col items-center justify-center px-6 text-center">
+        <div class="mb-5 flex size-24 items-center justify-center rounded-full bg-brand/10 text-brand ring-1 ring-brand/10" aria-hidden="true">
+          <svg class="size-11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 4h2l2.4 11.2a2 2 0 0 0 2 1.6h7.8a2 2 0 0 0 2-1.6L21 8H6" />
+            <circle cx="9" cy="20" r="1" />
+            <circle cx="19" cy="20" r="1" />
+          </svg>
+        </div>
+        <h3 class="font-serif text-xl font-bold text-head">Tu carrito está vacío</h3>
+        <p class="mt-2 max-w-64 text-sm leading-relaxed text-muted">Todavía no agregaste productos. ¡Elige tus cortes favoritos y arma tu pedido!</p>
+        <a href="#productos" class="mt-5 inline-flex items-center gap-2 rounded-full bg-brand px-5 py-2.5 text-sm font-bold text-white shadow-lg shadow-brand/20 transition hover:-translate-y-0.5 hover:bg-brand-deep">Ver productos <span aria-hidden="true">→</span></a>
+      </div>
     `;
           return;
         }
@@ -773,7 +823,14 @@ const jsonLd = {
         });
 
       cartItems.addEventListener("click", (event: MouseEvent) => {
-        const button = (event.target as Element).closest<HTMLButtonElement>("[data-action]");
+        const target = event.target as Element;
+        const productsLink = target.closest<HTMLAnchorElement>('a[href="#productos"]');
+        if (productsLink) {
+          closeCart();
+          return;
+        }
+
+        const button = target.closest<HTMLButtonElement>("[data-action]");
         if (!button) return;
 
         const id = Number(button.dataset.id);
@@ -801,9 +858,32 @@ const jsonLd = {
       });
 
       // checkout
+      const emptyCartToast = document.querySelector<HTMLDivElement>("#empty-cart-toast")!;
+      let emptyCartToastTimer: number | undefined;
+
+      function showEmptyCartToast(): void {
+        window.clearTimeout(emptyCartToastTimer);
+        emptyCartToast.classList.add("active");
+        emptyCartToastTimer = window.setTimeout(() => {
+          emptyCartToast.classList.remove("active");
+        }, 5000);
+      }
+
+      function closeEmptyCartToast(): void {
+        window.clearTimeout(emptyCartToastTimer);
+        emptyCartToast.classList.remove("active");
+      }
+
+      document
+        .querySelector<HTMLButtonElement>("#close-empty-cart-toast")!
+        .addEventListener("click", closeEmptyCartToast);
+      document
+        .querySelector<HTMLAnchorElement>("#empty-cart-shop-link")!
+        .addEventListener("click", closeEmptyCartToast);
+
       document.querySelector<HTMLButtonElement>("#checkout")!.addEventListener("click", () => {
         if (!cart.length) {
-          alert("Tu carrito está vacío.");
+          showEmptyCartToast();
           return;
         }
 
